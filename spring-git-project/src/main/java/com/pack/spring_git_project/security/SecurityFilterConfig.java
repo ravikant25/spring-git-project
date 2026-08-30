@@ -8,6 +8,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,9 +28,10 @@ public class SecurityFilterConfig {
 	                auth
 	                -> auth.requestMatchers("/get").permitAll()
 	                .requestMatchers("/register").permitAll() 
+	                .requestMatchers("/login").permitAll()
 	                       .anyRequest().authenticated())
-	            		   .httpBasic(Customizer.withDefaults()); // Enable Basic Authentication
-
+	            		   //.httpBasic(Customizer.withDefaults()); // Enable Basic Authentication
+	            			.sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 	        return http.build();
 	    }
 	 
